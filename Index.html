@@ -1,0 +1,239 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yern Official Site</title>
+<style>
+/* GENERAL STYLES */
+body {
+  margin:0;
+  padding:0;
+  font-family:'Orbitron', sans-serif;
+  background:#000;
+  color:#00f;
+}
+#rainCanvas {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  pointer-events:none;
+}
+h1 {
+  text-align:center;
+  color:#00f;
+  font-size:3em;
+  text-shadow:0 0 10px #001f,0 0 20px #0000ff;
+  animation: glow 1.5s infinite alternate;
+}
+@keyframes glow{
+  0%{ text-shadow:0 0 5px #001f,0 0 10px #0000ff; }
+  100%{ text-shadow:0 0 25px #001f,0 0 50px #0000ff; }
+}
+.language-select{text-align:center;margin:20px;}
+.language-select button{
+  background:#000;color:#00f;border:2px solid #001f;padding:10px 20px;margin:0 10px;cursor:pointer;font-weight:bold;text-shadow:0 0 5px #00f;
+}
+.language-select button:hover{color:#001f;border-color:#00f;}
+.section{
+  padding:25px;
+  margin:15px auto;
+  border:2px solid #001f;
+  box-shadow:0 0 20px #00f,0 0 40px #001f;
+  background:rgba(0,0,0,0.7);
+  border-radius:12px;
+  max-width:800px;
+}
+.footer-menu{
+  position:fixed;
+  bottom:10px;
+  right:10px;
+  display:flex;
+  flex-direction:column;
+  z-index:10;
+}
+.footer-menu a{
+  margin:5px 0;
+  padding:8px 15px;
+  border:2px solid #001f;
+  text-align:center;
+  font-weight:bold;
+  box-shadow:0 0 10px #00f,0 0 20px #001f;
+  transition:0.3s;
+  color:#00f;
+  text-decoration:none;
+}
+.footer-menu a:hover{color:#001f;border-color:#00f;}
+textarea,select,button,input{font-family:'Orbitron', monospace;}
+textarea{width:100%;height:80px;background:#000;border:2px solid #001f;color:#00f;padding:10px;margin-bottom:10px;}
+select{padding:5px;border:2px solid #001f;color:#00f;background:#000;margin-right:5px;}
+button{padding:8px 12px;border:2px solid #00f;color:#00f;background:#000;cursor:pointer;font-weight:bold;text-shadow:0 0 5px #00f;}
+button:hover{color:#001f;border-color:#00f;}
+.post{padding:15px;margin:10px 0;border:2px solid #001f;border-radius:8px;box-shadow:0 0 10px #00f,0 0 20px #001f;position:relative;}
+.post.cyber{font-family:'Courier New', monospace;color:#00f;background:#001f;padding:15px;border-left:5px solid #00f;}
+.post.girl{font-family:'Comic Sans MS', cursive;color:#ff66cc;background:#001f;padding:15px;border-left:5px solid #ff66cc;}
+.post.study{font-family:'Arial', sans-serif;color:#00ffff;background:#001f;padding:15px;border-left:5px solid #00ffff;}
+.post.ascii{font-family:'Courier New', monospace;color:#00f;background:#001f;padding:15px;border-left:5px solid #00f;}
+.copy-btn{
+  position:absolute;
+  top:10px;
+  right:10px;
+  padding:5px 10px;
+  border:2px solid #00f;
+  background:#000;
+  color:#00f;
+  cursor:pointer;
+  font-size:0.9em;
+}
+.copy-btn:hover{color:#001f;border-color:#00f;}
+#aiOutput{margin-top:10px;padding:10px;background:#000;border:2px solid #001f;color:#00f;min-height:50px;}
+::-webkit-scrollbar{width:0px;background:transparent;}
+</style>
+</head>
+<body>
+
+<canvas id="rainCanvas"></canvas>
+
+<!-- LANGUAGE SELECT -->
+<div class="language-select">
+  <span>Select Language: </span>
+  <button onclick="setLanguage('en')">English</button>
+  <button onclick="setLanguage('si')">Sinhala</button>
+</div>
+
+<div id="homeContent">
+  <div class="section">
+    <h1 id="title">Yern Official Site</h1>
+  </div>
+
+  <div class="section">
+    <h2>➥ What is Code?</h2>
+    <p id="code-explain">Code is a set of instructions to create programs, games, websites, and AI.</p>
+  </div>
+
+  <div class="section">
+    <h2>➥ What can be done with Code?</h2>
+    <p id="code-possible">Websites, Games, AI assistants, Posts, Videos – anything you imagine!</p>
+  </div>
+
+  <div class="section">
+    <h2>➥ WP Chat Bot</h2>
+    <a href="https://whatsapp.com/channel/0029Vb7Rgmn0lwglwwYUsH2f/114" target="_blank">Open WhatsApp Chat</a>
+  </div>
+
+  <div class="section">
+    <h2>➥ Small Game</h2>
+    <a href="https://yashithaharshal987.github.io/yern.gamer/" target="_blank">Play Game</a>
+  </div>
+
+  <div class="section" id="aiAssistant">
+    <h2>➥ Real AI Assistant</h2>
+    <input type="text" id="aiInput" placeholder="Ask me anything..." style="width:80%;padding:8px;">
+    <button onclick="askAI()">Send</button>
+    <div id="aiOutput">🤖 Answers appear here...</div>
+  </div>
+
+  <div class="section">
+    <h2>➥ Post Generator</h2>
+    <textarea id="postContent" placeholder="Write your post..."></textarea>
+    <select id="postStyle">
+      <option value="cyber">Cyber Styl</option>
+      <option value="girl">Girl Styl</option>
+      <option value="study">Study Styl</option>
+      <option value="ascii">ASCII Styl</option>
+    </select>
+    <button onclick="generatePost()">Generate Post</button>
+    <div id="generatedPost"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer-menu">
+  <a href="https://www.youtube.com/@silen.8" target="_blank">YouTube</a>
+  <a href="https://whatsapp.com/channel/0029Vb7Rgmn0lwglwwYUsH2f" target="_blank">WhatsApp</a>
+  <a href="about.html">About</a>
+</div>
+
+<script>
+// LANGUAGE
+function setLanguage(lang){
+  if(lang==='en'){
+    document.getElementById('title').innerText='Yern Official Site';
+    document.getElementById('code-explain').innerText='Code is a set of instructions to create programs, games, websites, and AI.';
+    document.getElementById('code-possible').innerText='Websites, Games, AI assistants, Posts, Videos – anything you imagine!';
+  }else{
+    document.getElementById('title').innerText='Yern වෙබ් අඩවිය';
+    document.getElementById('code-explain').innerText='Code කියන්නේ program, game, website, AI හදන්න instructions.';
+    document.getElementById('code-possible').innerText='Website, Game, AI assistant, Post generator, Video uploads වගේ බොහෝ දේ code එකෙන් කරගන්න පුළුවන්.';
+  }
+}
+
+// POST GENERATOR
+function generatePost(){
+  const content = document.getElementById('postContent').value.trim();
+  const style = document.getElementById('postStyle').value;
+  const container = document.getElementById('generatedPost');
+  if(!content) return alert('Write something first!');
+  const postDiv = document.createElement('div');
+  postDiv.className = 'post ' + style;
+  postDiv.textContent = content;
+
+  const copyBtn = document.createElement('button');
+  copyBtn.textContent = 'Copy Post';
+  copyBtn.className = 'copy-btn';
+  copyBtn.onclick = function(){
+    navigator.clipboard.writeText(content).then(()=>alert('Post copied!'));
+  }
+  postDiv.appendChild(copyBtn);
+  container.innerHTML='';
+  container.appendChild(postDiv);
+}
+
+// AI SIMULATION
+function askAI(){
+  const input=document.getElementById('aiInput').value.toLowerCase();
+  const output=document.getElementById('aiOutput');
+  let reply="I don't understand 🤔";
+  if(input.includes("hello")) reply="Hello! Welcome to Yern 🤖";
+  else if(input.includes("code")) reply="Code lets you create amazing programs, games, and websites!";
+  else if(input.includes("game")) reply="Check the Small Game section above!";
+  else if(input.includes("youtube")) reply="Click the YouTube link in the footer!";
+  output.innerText=reply;
+}
+
+// MATRIX CYBER RAIN
+const canvas = document.getElementById("rainCanvas");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+const fontSize = 20;
+const columns = canvas.width / fontSize;
+const chars = "01";
+const drops = [];
+for(let x=0;x<columns;x++){drops[x] = Math.random()*canvas.height;}
+function draw(){
+  ctx.fillStyle = "rgba(0,0,0,0.05)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = "#00f";
+  ctx.font = fontSize+"px monospace";
+  for(let i=0;i<drops.length;i++){
+    const text = chars.charAt(Math.floor(Math.random()*chars.length));
+    ctx.fillText(text, i*fontSize, drops[i]);
+    drops[i] += fontSize;
+    if(drops[i] > canvas.height && Math.random()>0.975) drops[i]=0;
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+
+window.addEventListener("resize",()=>{
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
